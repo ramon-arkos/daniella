@@ -35,8 +35,8 @@ svg{display:block}
 .g-hint{font-size:17px;color:var(--blush)}
 .g-hint.pop{animation:pop .5s}
 @keyframes pop{50%{transform:scale(1.12)}}
-.g-music{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,213,222,.3);color:var(--soft);font-size:14px;text-decoration:none;background:rgba(0,0,0,.22)}
-.g-music svg{width:16px;height:16px;fill:#1ed760}
+.g-music{pointer-events:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid rgba(255,213,222,.3);color:var(--soft);font-size:14px;text-decoration:none;background:rgba(0,0,0,.22)}
+.g-music svg{width:18px;height:18px;fill:var(--blush)}
 
 /* topo */
 .hero{min-height:100svh;padding:calc(34px + var(--st)) 20px 48px;background:radial-gradient(120% 70% at 50% 0%,#6b1430 0%,var(--bg) 62%);display:grid;place-items:center}
@@ -53,11 +53,22 @@ svg{display:block}
 .nums b{display:block;font:700 clamp(24px,7.4vw,36px)/1 "Playfair Display",serif;font-variant-numeric:tabular-nums;color:#fff}
 .nums span{font-size:13px;color:var(--soft)}
 .today{margin-top:12px;font-size:16px;color:var(--blush)}
-.music{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:8px 20px 8px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,213,222,.25);color:var(--ink);text-decoration:none;text-align:left}
-.music i{width:40px;height:40px;border-radius:50%;background:#1ed760;display:grid;place-items:center;flex:none}
-.music i svg{width:16px;height:16px;fill:#0b1a10;margin-left:2px}
-.music b{display:block;font-weight:600;font-size:16px;line-height:1.25}
-.music small{display:block;font-size:13px;color:var(--soft);line-height:1.25}
+.player{width:min(88vw,400px);margin:4px 0 6px;background:#fff8ef;padding:10px 10px 6px;box-shadow:0 22px 44px -18px rgba(0,0,0,.9);transform:rotate(-1.2deg)}
+.player .yt{position:relative;aspect-ratio:16/9;background:#14030a}
+.player #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pcap{margin-top:7px;font:600 22px/1.15 Caveat,cursive;color:#4a0b1c}
+.pcap small{font-size:18px;color:#8a3550}
+.ptap{margin-top:2px;font:600 21px/1.15 Caveat,cursive;color:#e3204c;animation:pop 1.2s ease-in-out infinite}
+#spfb{display:block;margin:2px 0 4px;font-size:14px;color:#8a3550}
+.ptap[hidden],#spfb[hidden]{display:none}
+.mtog{position:fixed;right:14px;bottom:calc(14px + var(--sb));z-index:44;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,213,222,.4);background:rgba(28,5,12,.86);color:var(--blush);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .6s;box-shadow:0 10px 26px -10px rgba(0,0,0,.9)}
+body.open .mtog{opacity:1;pointer-events:auto}
+.mtog svg{width:22px;height:22px;fill:currentColor}
+.mtog .eq{display:none;gap:3px;align-items:flex-end;height:18px}
+.mtog.on .eq{display:flex}.mtog.on svg{display:none}
+.eq i{width:4px;height:6px;border-radius:2px;background:var(--rose);animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.27s}.eq i:nth-child(3){animation-delay:-.53s}
+@keyframes eq{to{height:18px}}
 .down{display:inline-flex;flex-direction:column;align-items:center;gap:4px;color:var(--soft);font-size:15px;text-decoration:none;padding:6px 12px}
 .down svg{width:24px;height:24px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -203,10 +214,12 @@ svg{display:block}
   </div>
   <div class="g-bot">
     <p class="g-hint" id="ghint">Puxa o arco pra trás e solta no coração</p>
-    <a class="g-music" id="gmus" href="https://open.spotify.com/track/6yNcZpBQOMoMRNow1bYhub" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>Antes, dá o play na nossa música</a>
+    <p class="g-music" id="gmus"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Aumenta o som pra ouvir a nossa música</p>
     <button class="sr" id="kb">Atirar a flecha</button>
   </div>
 </div>
+
+<button class="mtog" id="mtog" aria-label="Tocar ou pausar a nossa música"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg><span class="eq"><i></i><i></i><i></i></span></button>
 
 <main id="site" aria-hidden="true">
   <section class="hero">
@@ -227,7 +240,7 @@ svg{display:block}
         <p class="today" id="today">e contando, pra sempre</p>
       </div>
       <div class="hb">
-        <a class="music" id="mus" href="https://open.spotify.com/track/6yNcZpBQOMoMRNow1bYhub" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></i><span><b>Mistérios</b><small>Jorge &amp; Mateus · a nossa música</small></span></a>
+        <figure class="player" id="player"><div class="yt"><div id="yt"></div></div><figcaption class="pcap">Mistérios <small>· Jorge &amp; Mateus · a nossa música</small></figcaption><p class="ptap" id="ptap" hidden>toca no ▶ aqui em cima 🎵</p><a id="spfb" href="https://open.spotify.com/track/6yNcZpBQOMoMRNow1bYhub" target="_blank" rel="noopener" hidden>ouvir no Spotify</a></figure>
         <a class="down" href="#historia">Pedacinhos da nossa história<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
       </div>
     </div>
@@ -272,7 +285,7 @@ svg{display:block}
         <button class="btn" id="yes">Sim</button>
         <button class="btn" id="no">Não</button>
       </div>
-      <p class="yay" id="yay" hidden>Sabia que ia tomar a decisão certa 😉<br>Temos uma reserva às 19:45.</p>
+      <p class="yay" id="yay" hidden>Sabia que ia tomar a decisão certa 👀 kkkkk<br>Temos uma reserva às 19:45.</p>
       <p class="foot">14.12.2024 · pra sempre</p>
     </div>
   </section>
@@ -320,6 +333,31 @@ function loop(t){
 }
 rate=.3; add(false);
 
+/* ---------- a nossa música: player oficial do YouTube ---------- */
+const VIDS=['5uBpMEP49TU','5w6gqqz2_aA','eyQJlQG9ElA','7qWUkgEhgwo'];
+const mt=$('mtog'), ptap=$('ptap');
+let yt=null, ytOk=0, vi=0, want=0, tocando=false, ft=0;
+window.onYouTubeIframeAPIReady=()=>{
+  yt=new YT.Player('yt',{videoId:VIDS[0],playerVars:{playsinline:1,rel:0,iv_load_policy:3,origin:location.origin},events:{
+    onReady:()=>{ytOk=1; if(want) tocar()},
+    onStateChange:e=>{
+      tocando=e.data===1; mt.classList.toggle('on',tocando);
+      if(tocando) ptap.hidden=true;
+      if(e.data===0){yt.seekTo(0); yt.playVideo()}
+    },
+    onError:()=>{if(++vi<VIDS.length){want?yt.loadVideoById(VIDS[vi]):yt.cueVideoById(VIDS[vi])} else $('spfb').hidden=false}
+  }});
+};
+{const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; document.head.appendChild(s)}
+setTimeout(()=>{if(!ytOk) $('spfb').hidden=false},10000);
+function tocar(ir){
+  want=1; if(!ytOk) return;
+  try{yt.unMute(); yt.setVolume(100); yt.playVideo()}catch(_){}
+  clearTimeout(ft);
+  ft=setTimeout(()=>{const s=yt.getPlayerState(); if(s!==1&&s!==3){ptap.hidden=false; if(ir) $('player').scrollIntoView({behavior:'smooth',block:'center'})}},ir?1500:3500);
+}
+mt.addEventListener('click',()=>{tocando?yt.pauseVideo():tocar(1)});
+
 /* ---------- abertura: arco e flecha ---------- */
 const gate=$('gate'), ar=$('arena'), hg=$('hg'), bw=$('bw'), str=$('str'), na=$('na'), fa=$('fa'), spk=$('spk'), hint=$('ghint');
 const AL=120, HR=48, T0g=performance.now();
@@ -366,15 +404,16 @@ function onHit(now){
   for(let i=0;i<18;i++){const a=Math.random()*6.283,v=160+Math.random()*260,el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d',HEART);el.setAttribute('fill',['#ff4d73','#ffd5de','#ff8aa3'][i%3]);spk.appendChild(el);SP.push({el,x:hx,y:hy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,s:.5+Math.random()*.7,age:0})}
   setTimeout(()=>burst(70),120);
   setTimeout(()=>{
-    gate.classList.add('gone'); $('site').removeAttribute('aria-hidden'); document.body.classList.remove('lock'); rate=.3;
+    gate.classList.add('gone'); document.body.classList.add('open'); $('site').removeAttribute('aria-hidden'); document.body.classList.remove('lock'); rate=.3;
     setTimeout(()=>{alive=false; gate.remove()},1300);
   },1000);
 }
 ar.addEventListener('pointerdown',e=>{if(fl||hit)return; aim=true; sx=e.clientX; sy=e.clientY; try{ar.setPointerCapture(e.pointerId)}catch(_){}});
 ar.addEventListener('pointermove',e=>{if(!aim)return; const dx=e.clientX-sx,dy=e.clientY-sy,d=Math.hypot(dx,dy); pull=Math.min(110,d); if(d>8) ang=Math.max(-1.1,Math.min(1.1,Math.atan2(-dx,dy)))});
-ar.addEventListener('pointerup',()=>{if(!aim)return; aim=false; if(pull<24){pull=0; ang=0; say('Arrasta pra trás e solta'); return} shoot()});
+ar.addEventListener('pointerup',()=>{if(!aim)return; aim=false; tocar(); if(pull<24){pull=0; ang=0; say('Arrasta pra trás e solta'); return} shoot()});
 ar.addEventListener('pointercancel',()=>{aim=false; pull=0});
-$('kb').addEventListener('click',()=>{if(fl||hit)return; pull=90; miss=Math.max(miss,2); shoot()});
+ar.addEventListener('touchend',()=>tocar(),{passive:true});
+$('kb').addEventListener('click',()=>{if(fl||hit)return; tocar(); pull=90; miss=Math.max(miss,2); shoot()});
 
 /* ---------- contador ---------- */
 const T0=new Date(2024,11,14,0,0,0).getTime();
@@ -387,42 +426,26 @@ function count(){
 count(); setInterval(count,1000);
 {const n=new Date(); if(n.getDate()===14&&n.getMonth()===11) $('today').textContent='Hoje faz exatamente '+(n.getFullYear()-2024)+' anos'}
 
-/* ---------- desenhos para os momentos sem foto ---------- */
-const sv=(lbl,body)=>`<svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${lbl}">${body}</svg>`;
-const ART={
-show:sv('Palco de show com microfone e luzes',`<rect width="240" height="300" fill="#2a0f3d"/><path d="M8 0h40l82 232H90z" fill="#ffe08a" opacity=".2"/><path d="M232 0h-40l-82 232h40z" fill="#ff9ad0" opacity=".2"/><circle cx="28" cy="6" r="14" fill="#ffd56b"/><circle cx="212" cy="6" r="14" fill="#ff8fc8"/><g fill="#ffd5de" opacity=".8"><circle cx="60" cy="60" r="2"/><circle cx="180" cy="44" r="2"/><circle cx="120" cy="30" r="2"/><circle cx="200" cy="120" r="1.6"/><circle cx="34" cy="140" r="1.6"/></g><text x="42" y="126" font-size="34" fill="#ffd5de">♪</text><text x="178" y="100" font-size="38" fill="#ffd56b">♫</text><text x="170" y="178" font-size="26" fill="#ff8fc8">♪</text><line x1="120" y1="150" x2="120" y2="230" stroke="#cfcfe0" stroke-width="4"/><path d="M100 230h40" stroke="#cfcfe0" stroke-width="5" stroke-linecap="round"/><rect x="112" y="122" width="16" height="32" rx="7" fill="#3b3b4f"/><ellipse cx="120" cy="118" rx="13" ry="15" fill="#9a9ab5"/><path d="M110 112h20M108 119h24M110 126h20" stroke="#6d6d88" stroke-width="1.5"/><rect y="228" width="240" height="72" fill="#14061f"/><rect y="228" width="240" height="6" fill="#ff4d73"/><g fill="#000" opacity=".6"><circle cx="20" cy="282" r="15"/><circle cx="58" cy="276" r="16"/><circle cx="98" cy="284" r="15"/><circle cx="140" cy="277" r="16"/><circle cx="180" cy="283" r="15"/><circle cx="220" cy="277" r="16"/></g><g stroke="#000" stroke-width="7" stroke-linecap="round" opacity=".6"><path d="M66 266l12-34M146 266l-10-34M186 272l14-30"/></g><g fill="#ffd56b"><rect x="70" y="200" width="6" height="3" transform="rotate(30 70 200)"/><rect x="160" y="210" width="6" height="3" fill="#ff8fc8" transform="rotate(-20 160 210)"/><rect x="30" y="190" width="6" height="3" fill="#8fd3ff"/><rect x="205" y="190" width="6" height="3" transform="rotate(50 205 190)"/></g>`),
-cal:sv('Calendário marcando 14 de dezembro de 2024',`<rect width="240" height="300" fill="#ffe3ea"/><g fill="#ff9fb4" opacity=".5"><path d="${HEART}" transform="translate(18 24) scale(1.3)"/><path d="${HEART}" transform="translate(190 250) scale(1.5)"/><path d="${HEART}" transform="translate(196 30) scale(.9)"/></g><g transform="translate(40 58)"><rect width="160" height="190" rx="14" fill="#fff" stroke="#efc3cf" stroke-width="2"/><path d="M0 14a14 14 0 0 1 14-14h132a14 14 0 0 1 14 14v38H0z" fill="#e3204c"/><circle cx="42" cy="0" r="7" fill="#7a0820"/><circle cx="118" cy="0" r="7" fill="#7a0820"/><text x="80" y="35" text-anchor="middle" font-family="Lora,serif" font-size="17" fill="#fff">dezembro 2024</text><path d="${HEART}" transform="translate(16 46) scale(5.33)" fill="none" stroke="#ff4d73" stroke-width=".5"/><text x="80" y="152" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="64" fill="#3d0a19">14</text></g>`),
-clay:sv('Massinhas coloridas',`<rect width="240" height="300" fill="#efe6ff"/><rect y="196" width="240" height="104" fill="#ddccff"/><path d="${HEART}" transform="translate(22 64) scale(4.4)" fill="#ff6f91" stroke="#d84a70" stroke-width=".6"/><path d="M58 92c8-6 16-6 22 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5" fill="none"/><circle cx="184" cy="120" r="30" fill="#5ec2ff"/><circle cx="174" cy="110" r="8" fill="#fff" opacity=".45"/><path d="M128 238c0-22 40-22 40 0s-26 18-26 4 14-10 14-4" fill="none" stroke="#ffd166" stroke-width="15" stroke-linecap="round"/><ellipse cx="66" cy="252" rx="26" ry="20" fill="#7ad67a"/><circle cx="66" cy="218" r="17" fill="#7ad67a"/><circle cx="60" cy="215" r="2.6" fill="#24502a"/><circle cx="72" cy="215" r="2.6" fill="#24502a"/><path d="M60 224q6 5 12 0" stroke="#24502a" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="170" y="252" width="56" height="16" rx="8" fill="#f2b880"/><rect x="160" y="256" width="14" height="8" rx="4" fill="#c98b50"/><rect x="222" y="256" width="14" height="8" rx="4" fill="#c98b50"/><circle cx="208" cy="210" r="12" fill="#ff9f43"/>`),
-ice:sv('Dois sorvetes de casquinha',`<rect width="240" height="300" fill="#bfe9ff"/><circle cx="204" cy="46" r="26" fill="#ffd56b"/><path d="M0 250q60-20 120 0t120 0v50H0z" fill="#8fd3ff"/><g transform="rotate(-14 96 210)"><path d="M72 160h48l-24 104z" fill="#e9b26b"/><path d="M80 172l30 34M90 162l24 28M104 162l10 12M112 172l-30 34M100 162l-22 26" stroke="#c98b45" stroke-width="2"/><circle cx="96" cy="150" r="28" fill="#ff8fab"/><path d="M70 156q6 14 14 4 6 12 14 2 8 12 16 0 6 10 12-6" fill="#ff8fab"/></g><g transform="rotate(14 146 210)"><path d="M122 160h48l-24 104z" fill="#e9b26b"/><path d="M130 172l30 34M140 162l24 28M162 172l-30 34M150 162l-22 26" stroke="#c98b45" stroke-width="2"/><circle cx="146" cy="150" r="28" fill="#7b4a2e"/><path d="M120 156q6 14 14 4 6 12 14 2 8 12 16 0 6 10 12-6" fill="#7b4a2e"/><circle cx="140" cy="138" r="3" fill="#ff4d73"/><circle cx="154" cy="146" r="3" fill="#ffd56b"/><circle cx="146" cy="130" r="3" fill="#8fd3ff"/></g><path d="${HEART}" transform="translate(101 64) scale(1.6)" fill="#ff4d73"/>`),
-mga:sv('Catedral de Maringá',`<defs><linearGradient id="mgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab94"/><stop offset="1" stop-color="#ffe6c4"/></linearGradient></defs><rect width="240" height="300" fill="url(#mgs)"/><circle cx="56" cy="86" r="22" fill="#fff3d6" opacity=".9"/><path d="M120 46l40 204H80z" fill="#e8e2da"/><path d="M120 46l40 204h-40z" fill="#c9c1b6"/><path d="M95 180h50M101 150h38M107 120h26" stroke="#b5aca0" stroke-width="2"/><rect x="118" y="14" width="4" height="34" fill="#5b5b5b"/><rect x="109" y="23" width="22" height="4" fill="#5b5b5b"/><rect x="64" y="246" width="112" height="14" fill="#a8a29a"/><circle cx="34" cy="248" r="30" fill="#3f8f5a"/><circle cx="208" cy="250" r="30" fill="#357a4d"/><circle cx="62" cy="262" r="20" fill="#4a9c63"/><rect y="266" width="240" height="34" fill="#4a9c63"/>`),
-py:sv('Bandeira do Paraguai e sacolas de compras',`<rect width="240" height="300" fill="#fff1c9"/><line x1="54" y1="36" x2="54" y2="186" stroke="#8a6a4a" stroke-width="5" stroke-linecap="round"/><path d="M56 40h92v22H56z" fill="#d52b1e"/><path d="M56 62h92v22H56z" fill="#fff"/><path d="M56 84h92v22H56z" fill="#0038a8"/><circle cx="102" cy="73" r="7" fill="none" stroke="#1d7a3a" stroke-width="2"/><path d="M60 228h70l-6 52H66z" fill="#ff4d73"/><path d="M80 230q15-34 30 0" fill="none" stroke="#b8123c" stroke-width="5"/><path d="M118 196h76l-6 84h-64z" fill="#5ec2ff"/><path d="M140 198q16-36 32 0" fill="none" stroke="#2a7fb8" stroke-width="5"/><path d="M168 236h54l-5 44h-44z" fill="#ffd166"/><path d="M182 238q12-26 24 0" fill="none" stroke="#c99a2a" stroke-width="5"/><path d="${HEART}" transform="translate(144 214) scale(1.3)" fill="#fff" opacity=".85"/>`)
-};
-
 /* ---------- pedacinhos da nossa história ---------- */
 const ROWS=[
  {m:{p:'s01'},d:'06/12/2024',t:'Te convidei pro show do Gusttavo Lima. Você foi cheirosa, com uma roupa comprada só pra mim. Tão linda.'},
  {m:{p:'s02'},d:'14/12/2024',t:'O pedido. Desde esse dia, você é minha.'},
  {loose:[{p:'p05'},{p:'p14'}]},
- {m:{a:'clay'},t:'Quando você aceitou brincar com aquelas massinhas… e a gente se divertiu.'},
- {m:{p:'p01'},t:'No dia do casamento da Letícia, a gente foi no Méqui e comeu no carro.'},
  {m:{v:'c_viagem',c:'você se arrumando pra descer'},d:'Olímpia',t:'A gente desceu só pra tomar aquele sorvete, como se fôssemos casados.'},
  {m:{p:'p02'},d:'Assis',t:'No campo, você do seu jeito, tirando foto com uma vaca de cerâmica. E a gente rindo de bobeira.'},
- {m:{p:'s03'},d:'Maringá',t:'A gente se divertiu com coisas simples…'},
- {m:{p:'p07'},t:'…e tem momentos em que parece que somos só nós dois.'},
- {loose:[{v:'c_boxe'}]},
- {m:[{p:'p03',w:1},{p:'p09'}],t:'Nos estudos de meio de semana, a gente acabou testando filtros e rindo demais.'},
+ {loose:[{p:'s03'},{v:'c_boxe'}]},
+ {m:{p:'p07'},t:'Tem momentos em que parece que somos só nós dois.'},
+ {loose:[{p:'p03',w:1},{p:'p09'}]},
  {m:[{v:'c_filtro'},{p:'p10'}],t:'E as bobeiras no sofá, como no dia em que a gente testava filtro rindo muito.'},
  {m:{p:'p04',w:1},t:'Cinema com a Yasmin e o Caio, naquelas cadeiras tão boas e confortáveis.'},
  {m:{p:'p15'},t:'Depois do bar, você foi junto, parceira, e ainda dirigiu o carro.'},
- {m:{p:'p06'},t:'No aniversário de casamento dos meus pais, você tão bonitinha com aqueles óculos de natação, nadando igual cachorrinho.'},
- {m:{a:'py'},d:'Paraguai',t:'E os nossos momentos no Paraguai.'},
- {m:{v:'c_chinelo'},t:'Quando você coloca as minhas coisas, chinelo, pantufa… fica tão bonitinha que dá vontade de esmagar de tanto apertar.'}
+ {loose:[{p:'p06'},{v:'c_chinelo'}]}
 ];
 const R=[-5,4,-3,6,-6,3,-2,5,-4,2,-6,4], T=[-4,3,-6,5,-2,6], NR=[2,-2.5,1.5,-1.5,3,-3];
 let k=0, side=0;
 function pol(it){
   const i=k++, cap=it.c||'', cls='pol'+(it.w?' w':'')+(it.v?' v':'');
-  const media=it.a?ART[it.a]:it.v?`<video src="m/${it.v}.mp4" poster="m/${it.v}.jpg" muted loop playsinline preload="metadata"></video>`:`<img src="m/${it.p}.jpg" alt="${esc(cap||'Foto nossa')}" loading="lazy">`;
+  const media=it.v?`<video src="m/${it.v}.mp4" poster="m/${it.v}.jpg" muted loop playsinline preload="metadata"></video>`:`<img src="m/${it.p}.jpg" alt="${esc(cap||'Foto nossa')}" loading="lazy">`;
   return `<figure class="${cls}" style="--r:${R[i%R.length]}deg;--t:${T[i%T.length]}deg"><div class="ph">${media}</div><figcaption>${esc(cap)}</figcaption></figure>`;
 }
 $('mos').innerHTML=ROWS.map((r,i)=>{
